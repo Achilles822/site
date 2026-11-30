@@ -25,6 +25,14 @@ describe("ProductShowcase", () => {
     expect(ctaLink.getAttribute("href")).toBe("https://vibepick.site")
     expect(ctaLink.getAttribute("target")).toBe("_blank")
 
+    const installLink = screen.getByRole("link", {
+      name: new RegExp(products[0].installLabel!),
+    })
+    expect(installLink.getAttribute("href")).toBe(
+      "https://chromewebstore.google.com/detail/vibepick/mpmcegkpfikecjooglbbgdiobenfnkcg?hl=en",
+    )
+    expect(installLink.getAttribute("target")).toBe("_blank")
+
     const coverImg = screen.getByAltText(products[0].coverAlt)
     expect(coverImg.getAttribute("src")).toBe("/covers/vibepick-cover.png")
 

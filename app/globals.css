@@ -443,11 +443,18 @@ a { color: inherit; }
   color: var(--ink-muted);
 }
 
+.product-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 24px;
+  margin-top: 22px;
+}
+
 .product-cta {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  margin-top: 22px;
   font-size: 14px;
   font-weight: 300;
   line-height: 1.2;

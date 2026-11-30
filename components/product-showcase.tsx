@@ -22,6 +22,10 @@ export function ProductShowcase({ products }: { products: ProductItem[] }) {
           const isReverse = idx % 2 === 1
           const href = resolveHref(item.href)
           const isExternal = href.startsWith("http://") || href.startsWith("https://")
+          const installHref = item.installHref ? resolveHref(item.installHref) : undefined
+          const isInstallExternal = installHref
+            ? installHref.startsWith("http://") || installHref.startsWith("https://")
+            : false
           const coverSrc = withBase(item.cover)
           const iconSrc = withBase(item.icon)
           return (
@@ -61,17 +65,32 @@ export function ProductShowcase({ products }: { products: ProductItem[] }) {
                   <h3 className="product-title serif">{item.name}</h3>
                 </div>
                 <p className="product-desc">{item.description}</p>
-                <a
-                  className="product-cta"
-                  href={href}
-                  target={isExternal ? "_blank" : undefined}
-                  rel={isExternal ? "noreferrer" : undefined}
-                >
-                  <span>{item.ctaLabel}</span>
-                  <span className="product-cta-arrow" aria-hidden="true">
-                    →
-                  </span>
-                </a>
+                <div className="product-actions">
+                  {installHref && item.installLabel ? (
+                    <a
+                      className="product-cta"
+                      href={installHref}
+                      target={isInstallExternal ? "_blank" : undefined}
+                      rel={isInstallExternal ? "noopener noreferrer" : undefined}
+                    >
+                      <span>{item.installLabel}</span>
+                      <span className="product-cta-arrow" aria-hidden="true">
+                        →
+                      </span>
+                    </a>
+                  ) : null}
+                  <a
+                    className="product-cta"
+                    href={href}
+                    target={isExternal ? "_blank" : undefined}
+                    rel={isExternal ? "noopener noreferrer" : undefined}
+                  >
+                    <span>{item.ctaLabel}</span>
+                    <span className="product-cta-arrow" aria-hidden="true">
+                      →
+                    </span>
+                  </a>
+                </div>
               </div>
             </article>
           )
