@@ -10,20 +10,28 @@ afterEach(() => {
 })
 
 describe("ProductShowcase", () => {
-  it("渲染 VibePick 产品卡片、封面图及外链跳转", () => {
+  it("渲染 VibePick 与 PodsPal 产品卡片、封面图及外链跳转", () => {
     const { container } = render(<ProductShowcase products={products} />)
 
     const cards = container.querySelectorAll(".product-card")
-    expect(cards.length).toBe(1)
+    expect(cards.length).toBe(2)
     expect(products[0].id).toBe("vibepick")
     expect(products[0].href).toBe("https://vibepick.site")
+    expect(products[1].id).toBe("podspal")
+    expect(products[1].href).toBe("https://podspal.emptyset.site/")
 
     expect(screen.getByRole("heading", { name: "VibePick" })).toBeTruthy()
+    expect(screen.getByRole("heading", { name: "PodsPal" })).toBeTruthy()
     expect(screen.getByText(products[0].description)).toBeTruthy()
+    expect(screen.getByText(products[1].description)).toBeTruthy()
 
     const ctaLink = screen.getByRole("link", { name: new RegExp(products[0].ctaLabel) })
     expect(ctaLink.getAttribute("href")).toBe("https://vibepick.site")
     expect(ctaLink.getAttribute("target")).toBe("_blank")
+
+    const podsCtaLink = screen.getByRole("link", { name: new RegExp(products[1].ctaLabel) })
+    expect(podsCtaLink.getAttribute("href")).toBe("https://podspal.emptyset.site/")
+    expect(podsCtaLink.getAttribute("target")).toBe("_blank")
 
     const installLink = screen.getByRole("link", {
       name: new RegExp(products[0].installLabel!),
@@ -33,10 +41,22 @@ describe("ProductShowcase", () => {
     )
     expect(installLink.getAttribute("target")).toBe("_blank")
 
+    const podsDownloadLink = screen.getByRole("link", {
+      name: new RegExp(products[1].installLabel!),
+    })
+    expect(podsDownloadLink.getAttribute("href")).toBe(
+      "https://github.com/Achilles822/podspal/releases/latest/download/PodsPal-Portable-x64.exe",
+    )
+    expect(podsDownloadLink.getAttribute("target")).toBe("_blank")
+
     const coverImg = screen.getByAltText(products[0].coverAlt)
     expect(coverImg.getAttribute("src")).toBe("/covers/vibepick-cover.png")
 
+    const podsCoverImg = screen.getByAltText(products[1].coverAlt)
+    expect(podsCoverImg.getAttribute("src")).toBe("/covers/podspal-cover.png")
+
     expect(cards[0].classList.contains("product-card-reverse")).toBe(false)
+    expect(cards[1].classList.contains("product-card-reverse")).toBe(true)
     expect(container.querySelector(".product-index")).toBeNull()
   })
 

@@ -1,4 +1,4 @@
-export type ProductPreviewKind = "vibepick"
+export type ProductPreviewKind = "vibepick" | "podspal"
 
 export interface ProductItem {
   id: string
@@ -29,5 +29,20 @@ export const products: ProductItem[] = [
     icon: "/icons/vibepick.png",
     cover: "/covers/vibepick-cover.png",
     coverAlt: "VibePick 网页元素拾取与结构化 AI 上下文演示封面",
+  },
+  {
+    id: "podspal",
+    name: "PodsPal",
+    description:
+      "面向 Windows 10/11 的开源免驱动液态玻璃蓝牙耳机伴侣。支持 AirPods、Beats、Sony 等全品牌耳机，开盖即弹实时电量卡片，内置防邻座串扰、24h 充电盒电量记忆、托盘一键配对与中英双语切换。",
+    ctaLabel: "访问 PodsPal 官网",
+    href: "https://podspal.emptyset.site/",
+    installLabel: "下载 Windows 最新版",
+    installHref:
+      "https://github.com/Achilles822/podspal/releases/latest/download/PodsPal-Portable-x64.exe",
+    preview: "podspal",
+    icon: "/icons/podspal.png",
+    cover: "/covers/podspal-cover.png",
+    coverAlt: "PodsPal Windows 液态玻璃蓝牙耳机电量弹窗与设备管理演示封面",
   },
 ]
