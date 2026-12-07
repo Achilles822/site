@@ -1,5 +1,5 @@
 import type { Metadata } from "next"
-import { Noto_Sans_SC, Noto_Serif_SC, Source_Sans_3, Source_Serif_4 } from "next/font/google"
+import { Source_Sans_3, Source_Serif_4 } from "next/font/google"
 import Script from "next/script"
 import { LocaleProvider } from "@/components/locale-provider"
 import { PageBackdrop } from "@/components/page-backdrop"
@@ -18,30 +18,16 @@ import "./globals.css"
 
 const sourceSerif = Source_Serif_4({
   subsets: ["latin"],
+  weight: ["300", "400", "600"],
   display: "swap",
   variable: "--font-source-serif",
 })
 
 const sourceSans = Source_Sans_3({
   subsets: ["latin"],
+  weight: ["300", "400", "500"],
   display: "swap",
   variable: "--font-source-sans",
-})
-
-const notoSerif = Noto_Serif_SC({
-  subsets: ["latin"],
-  weight: "300",
-  display: "swap",
-  variable: "--font-noto-serif",
-  preload: false,
-})
-
-const notoSans = Noto_Sans_SC({
-  subsets: ["latin"],
-  weight: ["300", "400"],
-  display: "swap",
-  variable: "--font-noto-sans",
-  preload: false,
 })
 
 export const metadata: Metadata = {
@@ -97,7 +83,7 @@ export const metadata: Metadata = {
 }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
-  const fontVariables = [sourceSerif.variable, sourceSans.variable, notoSerif.variable, notoSans.variable].join(" ")
+  const fontVariables = [sourceSerif.variable, sourceSans.variable].join(" ")
   return (
     <html
       lang="zh-CN"

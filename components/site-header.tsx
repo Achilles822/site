@@ -3,6 +3,7 @@ import { HeaderAuth } from "@/components/header-auth"
 import { LocaleToggle } from "@/components/locale-toggle"
 import { SiteNav } from "@/components/site-nav"
 import { ThemeToggle } from "@/components/theme-toggle"
+import { isBooksEnabled } from "@/lib/features"
 import { siteName } from "@/lib/site"
 
 export function SiteHeader() {
@@ -50,7 +51,7 @@ export function SiteHeader() {
       </Link>
       <div className="header-actions">
         <SiteNav />
-        <HeaderAuth />
+        {isBooksEnabled() ? <HeaderAuth /> : null}
         <LocaleToggle />
         <ThemeToggle />
       </div>

@@ -1,4 +1,6 @@
 :root {
+  --font-noto-serif: "Noto Serif SC", "Songti SC", "STSong", "Source Han Serif SC", "SimSun", serif;
+  --font-noto-sans: "Noto Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Source Han Sans SC", sans-serif;
   --ink: #222222;
   --ink-muted: #5c5c5c;
   --paper: #ffffff;
