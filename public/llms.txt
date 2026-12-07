@@ -1,0 +1,17 @@
+# EmptySet Software
+
+> Independent software studio & technical publishing by EmptySet Software (https://emptyset.site/).
+
+## Products
+- [VibePick](https://vibepick.site): Local-first visual DOM element picker Chrome extension for AI coding (Cursor, Claude, Codex, Antigravity, ChatGPT).
+- [PodsPal](https://podspal.emptyset.site/): Open-source driver-free Windows 10/11 liquid-glass Bluetooth earbuds companion for AirPods, Beats, Sony, and more.
+
+## Publications & Pages
+- [Home](https://emptyset.site/): Product showcase of EmptySet Software.
+- [Books](https://emptyset.site/books/): Structured multi-chapter engineering handbooks with free preview chapters.
+- [AI 编程工程化手册](https://emptyset.site/books/ai-coding-handbook/): Practical guide for AI-assisted software engineering workflows.
+- [About](https://emptyset.site/about/): About the author and studio.
+
+## Discovery
+- Sitemap: https://emptyset.site/sitemap.xml
+- Robots: https://emptyset.site/robots.txt

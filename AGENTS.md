@@ -5,9 +5,11 @@
 ## 内容
 
 - 文章：`content/posts/<slug>.md`。slug 是文件名，用英文或拼音。
+- 书籍：`content/books/<book-slug>/`（含 `book.yaml` 与 `NN-<chapter-slug>.md`）。可使用项目 Skill `manage-books` 或 `pnpm new:book` / `pnpm new:chapter` 快速创建。
 - 关于我：`content/about.md`。
-- 封面文件放在 `public/covers/`。文首写 `cover: /covers/<file>`。
+- 封面文件放在 `public/covers/`（书籍封面放 `public/covers/books/`）。文首写 `cover: /covers/<file>`。
 - 文章文首字段：`title`（必填字符串）、`date`（必填，`YYYY-MM-DD`）、`description`（可省略，省略后摘要为空）、`cover`（可省略）、`pinned`（可省略，只有布尔 `true` 才置顶）。
+- 书籍章节文首字段：`title`（必填）、`part`（可选）、`order`（可选）、`access`（`free` | `paid`）、`summary`（可选）、`status`（`draft` | `published`）。
 - 关于我文首只有必填的 `title`。
 - 正文用 Markdown 直接渲染。不要引入 MDX，不要在正文里嵌 React 组件。
 
@@ -28,12 +30,12 @@
 - 正文：18px，字重 400，行高 1.7，行宽 38em。
 - 纸色 `#ffffff`，字色 `#222222`。
 
-## 这一版不要做
+## 认证、数据库与付费墙
 
-- 不要接 Google 登录，不要建用户表，不要接 Stripe，不要做付费墙。
-- 不要在页面、布局或组件里调用 `getSql()` 或查询 Neon。
-- 没有 `DATABASE_URL` 时，首页、文章和关于我必须仍能打开。
+- 登录使用 Better Auth（Google / GitHub OAuth + 邮箱密码），挂载于 `/api/auth/[...all]`。
+- 书籍支付使用 Stripe Checkout（`/api/books/checkout`）与 Webhook（`/api/webhooks/stripe`），权益存储在 Neon Postgres（`book_orders`、`book_entitlements`）。
+- 没有配置 `DATABASE_URL` / `STRIPE_SECRET_KEY` 时，首页、文章、关于我、Books 列表与免费试看章节必须仍能正常打开。
 
 ## 托管
 
-`pnpm build` 静态导出到 `out/`，由 GitHub Actions 发布到 GitHub Pages。项目页前缀是 `/site`，写在构建环境变量 `BASE_PATH` 和 `NEXT_PUBLIC_BASE_PATH`。本地开发留空。
+由 Vercel 进行服务端渲染与部署（私有仓库即可）。本地开发通过 `pnpm dev` 启动。

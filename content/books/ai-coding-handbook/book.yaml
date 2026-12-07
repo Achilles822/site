@@ -1,0 +1,12 @@
+title: AI 编程工程化手册
+titleEn: AI Coding Engineering Handbook
+subtitle: 从上下文工程到可维护的生产工作流
+subtitleEn: From context engineering to maintainable production workflows
+description: 一本面向一线开发者的实践指南，拆解如何与 AI 编程助手协作完成需求澄清、架构设计、调试与交付。
+descriptionEn: A practical guide for working engineers covering requirement clarification, architecture design, debugging, and shipping with AI coding assistants.
+status: serialized
+publishedAt: "2026-12-01"
+pricing:
+  currency: USD
+  amountCents: 1990
+  stripePriceId: ""

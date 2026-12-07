@@ -1,5 +1,7 @@
 "use client"
 
+import { useLocale } from "@/components/locale-provider"
+import { getMessages } from "@/lib/i18n"
 import { themeStorageKey } from "@/lib/theme"
 
 function applyTheme(theme: "light" | "dark") {
@@ -8,13 +10,21 @@ function applyTheme(theme: "light" | "dark") {
 }
 
 export function ThemeToggle() {
+  const locale = useLocale()
+  const t = getMessages(locale)
+
   function toggle() {
     const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark"
     applyTheme(next)
   }
 
   return (
-    <button type="button" className="theme-toggle" aria-label="切换明暗" onClick={toggle}>
+    <button
+      type="button"
+      className="theme-toggle"
+      aria-label={t.theme.toggleAriaLabel}
+      onClick={toggle}
+    >
       <svg className="theme-icon theme-icon-moon" viewBox="0 0 24 24" aria-hidden="true">
         <path
           d="M15.5 3.8a7.2 7.2 0 1 0 5.2 11.6A6.4 6.4 0 0 1 15.5 3.8Z"

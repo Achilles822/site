@@ -1,3 +1,7 @@
+"use client"
+
+import { useLocale } from "@/components/locale-provider"
+import { getMessages } from "@/lib/i18n"
 import { type ProductItem } from "@/lib/products"
 import { withBase } from "@/lib/site"
 
@@ -9,11 +13,15 @@ function resolveHref(href: string): string {
 }
 
 export function ProductShowcase({ products }: { products: ProductItem[] }) {
+  const locale = useLocale()
+  const t = getMessages(locale)
+  const isEn = locale === "en"
+
   return (
     <section id="products" className="showcase-section" aria-labelledby="products-heading">
       <div className="section-head">
         <h2 id="products-heading" className="section-title serif">
-          <span className="section-title-mark">产品</span>
+          <span className="section-title-mark">{t.home.productsHeading}</span>
         </h2>
       </div>
 
@@ -28,6 +36,10 @@ export function ProductShowcase({ products }: { products: ProductItem[] }) {
             : false
           const coverSrc = withBase(item.cover)
           const iconSrc = withBase(item.icon)
+          const description = isEn ? item.descriptionEn : item.description
+          const ctaLabel = isEn ? item.ctaLabelEn : item.ctaLabel
+          const installLabel = isEn ? item.installLabelEn ?? item.installLabel : item.installLabel
+          const coverAlt = isEn ? item.coverAltEn : item.coverAlt
           return (
             <article
               key={item.id}
@@ -45,7 +57,7 @@ export function ProductShowcase({ products }: { products: ProductItem[] }) {
                   <img
                     className="product-cover-img"
                     src={coverSrc}
-                    alt={item.coverAlt}
+                    alt={coverAlt}
                     width={1200}
                     height={750}
                   />
@@ -64,16 +76,16 @@ export function ProductShowcase({ products }: { products: ProductItem[] }) {
                   />
                   <h3 className="product-title serif">{item.name}</h3>
                 </div>
-                <p className="product-desc">{item.description}</p>
+                <p className="product-desc">{description}</p>
                 <div className="product-actions">
-                  {installHref && item.installLabel ? (
+                  {installHref && installLabel ? (
                     <a
                       className="product-cta"
                       href={installHref}
                       target={isInstallExternal ? "_blank" : undefined}
                       rel={isInstallExternal ? "noopener noreferrer" : undefined}
                     >
-                      <span>{item.installLabel}</span>
+                      <span>{installLabel}</span>
                       <span className="product-cta-arrow" aria-hidden="true">
                         →
                       </span>
@@ -85,7 +97,7 @@ export function ProductShowcase({ products }: { products: ProductItem[] }) {
                     target={isExternal ? "_blank" : undefined}
                     rel={isExternal ? "noopener noreferrer" : undefined}
                   >
-                    <span>{item.ctaLabel}</span>
+                    <span>{ctaLabel}</span>
                     <span className="product-cta-arrow" aria-hidden="true">
                       →
                     </span>
