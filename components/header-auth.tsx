@@ -1,18 +1,17 @@
 "use client"
 
+import Link from "next/link"
 import { useLocale } from "@/components/locale-provider"
 import { authClient } from "@/lib/auth-client"
 import { isBooksEnabled } from "@/lib/features"
 import { getMessages } from "@/lib/i18n"
-import { withBase } from "@/lib/site"
 
-export function HeaderAuth() {
-  const booksEnabled = isBooksEnabled()
+function HeaderAuthSession() {
   const { data: session, isPending } = authClient.useSession()
   const locale = useLocale()
   const t = getMessages(locale)
 
-  if (!booksEnabled || isPending) {
+  if (isPending) {
     return null
   }
 
@@ -48,8 +47,15 @@ export function HeaderAuth() {
   }
 
   return (
-    <a className="nav-link" href={withBase("/sign-in/")}>
+    <Link className="nav-link" href="/sign-in/">
       {t.auth.signIn}
-    </a>
+    </Link>
   )
+}
+
+export function HeaderAuth() {
+  if (!isBooksEnabled()) {
+    return null
+  }
+  return <HeaderAuthSession />
 }

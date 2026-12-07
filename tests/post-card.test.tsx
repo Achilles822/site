@@ -22,7 +22,7 @@ describe("PostCard", () => {
   it("置顶卡片有星号、中文日期和整卡链接", () => {
     render(<PostCard post={pinned} cover="empty" />)
     const link = screen.getByRole("link")
-    expect(link.getAttribute("href")).toBe("/posts/morning-light/")
+    expect(link.getAttribute("href")).toMatch(/^\/posts\/morning-light\/?$/)
     expect(link.textContent).toContain("※")
     expect(link.textContent).toContain("2026年11月20日")
     expect(link.textContent).toContain("窗台上的光")

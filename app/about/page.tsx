@@ -1,7 +1,7 @@
 import { existsSync } from "node:fs"
 import type { Metadata } from "next"
+import { AboutView } from "@/components/about-view"
 import { readAbout } from "@/lib/about"
-import { getServerLocale } from "@/lib/i18n-server"
 import { MarkdownBody } from "@/lib/markdown"
 import { aboutEnPath, aboutPath } from "@/lib/paths"
 
@@ -18,16 +18,15 @@ export const metadata: Metadata = {
   },
 }
 
-export default async function AboutPage() {
-  const locale = await getServerLocale()
-  const targetPath = locale === "en" && existsSync(aboutEnPath) ? aboutEnPath : aboutPath
-  const about = readAbout(targetPath)
+export default function AboutPage() {
+  const aboutZh = readAbout(aboutPath)
+  const aboutEn = existsSync(aboutEnPath) ? readAbout(aboutEnPath) : null
   return (
-    <article className="page">
-      <h1 className="article-title serif">{about.title}</h1>
-      <div className="article-body">
-        <MarkdownBody source={about.body} />
-      </div>
-    </article>
+    <AboutView
+      zhTitle={aboutZh.title}
+      zhBody={<MarkdownBody source={aboutZh.body} />}
+      enTitle={aboutEn?.title}
+      enBody={aboutEn ? <MarkdownBody source={aboutEn.body} /> : undefined}
+    />
   )
 }

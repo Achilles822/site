@@ -5,7 +5,7 @@ import { LocaleProvider } from "@/components/locale-provider"
 import { PageBackdrop } from "@/components/page-backdrop"
 import { SiteFooter } from "@/components/site-footer"
 import { SiteHeader } from "@/components/site-header"
-import { getServerLocale } from "@/lib/i18n-server"
+import { defaultLocale } from "@/lib/i18n"
 import { siteName } from "@/lib/site"
 import {
   getSearchEngineVerification,
@@ -96,13 +96,12 @@ export const metadata: Metadata = {
   verification: getSearchEngineVerification(),
 }
 
-export default async function RootLayout({ children }: { children: React.ReactNode }) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   const fontVariables = [sourceSerif.variable, sourceSans.variable, notoSerif.variable, notoSans.variable].join(" ")
-  const initialLocale = await getServerLocale()
   return (
     <html
-      lang={initialLocale === "en" ? "en" : "zh-CN"}
-      data-locale={initialLocale}
+      lang="zh-CN"
+      data-locale={defaultLocale}
       className={fontVariables}
       suppressHydrationWarning
     >
@@ -110,7 +109,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <Script id="theme-init" strategy="beforeInteractive">
           {themeInitScript}
         </Script>
-        <LocaleProvider initialLocale={initialLocale}>
+        <LocaleProvider initialLocale={defaultLocale}>
           <PageBackdrop />
           <SiteHeader />
           {children}

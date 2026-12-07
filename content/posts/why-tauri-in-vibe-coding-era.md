@@ -2,7 +2,7 @@
 title: 为什么现在做桌面应用，我更推荐 Tauri？
 date: 2026-12-07
 description: 当开发者的角色从手写每行代码转向与 AI 协同编排，桌面框架的评判标准也随之改变。对比原生框架与 Electron，Tauri 几乎踩中了这个时代的所有关键优势。
-cover: /covers/why-tauri-in-vibe-coding-era.jpg
+cover: /covers/why-tauri-in-vibe-coding-era.webp
 ---
 
 在 Vibe Coding 逐渐成为常态的今天，构建一个桌面应用的门槛正在发生根本性的变化。过去一个人需要啃下平台原生 API、窗口生命周期、打包签名才能做出一个可用工具；现在，只要思路清晰，几个小时就能让 AI 协作跑通一个想法。

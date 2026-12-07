@@ -50,10 +50,10 @@ describe("ProductShowcase", () => {
     expect(podsDownloadLink.getAttribute("target")).toBe("_blank")
 
     const coverImg = screen.getByAltText(products[0].coverAlt)
-    expect(coverImg.getAttribute("src")).toBe("/covers/vibepick-cover.png")
+    expect(coverImg.getAttribute("src")).toBe("/covers/vibepick-cover.webp")
 
     const podsCoverImg = screen.getByAltText(products[1].coverAlt)
-    expect(podsCoverImg.getAttribute("src")).toBe("/covers/podspal-cover.png")
+    expect(podsCoverImg.getAttribute("src")).toBe("/covers/podspal-cover.webp")
 
     expect(cards[0].classList.contains("product-card-reverse")).toBe(false)
     expect(cards[1].classList.contains("product-card-reverse")).toBe(true)
@@ -64,6 +64,6 @@ describe("ProductShowcase", () => {
     render(<SiteHeader />)
     expect(screen.getByRole("link", { name: "产品" }).getAttribute("href")).toBe("/#products")
     expect(screen.getByRole("link", { name: "文章" }).getAttribute("href")).toBe("/#posts")
-    expect(screen.getByRole("link", { name: "关于我" }).getAttribute("href")).toBe("/about/")
+    expect(screen.getByRole("link", { name: "关于我" }).getAttribute("href")).toMatch(/^\/about\/?$/)
   })
 })

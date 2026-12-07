@@ -1,11 +1,11 @@
 "use client"
 
+import Link from "next/link"
 import { useEffect, useState } from "react"
 import { CoverFrame } from "@/components/cover-frame"
 import { useLocale } from "@/components/locale-provider"
 import { getMessages } from "@/lib/i18n"
 import type { CoverState } from "@/lib/posts"
-import { withBase } from "@/lib/site"
 
 export type HomePostItem = {
   slug: string
@@ -96,7 +96,7 @@ export function PostListSection({ items }: { items: HomePostItem[] }) {
             const formattedDate = locale === "en" ? item.dateEn : item.dateZh
             return (
               <li key={item.slug}>
-                <a className="card" href={withBase(`/posts/${item.slug}/`)}>
+                <Link className="card" href={`/posts/${item.slug}/`}>
                   <CoverFrame state={item.coverState} src={item.cover} />
                   <p className="card-meta">
                     {item.pinned ? "※ " : ""}
@@ -104,7 +104,7 @@ export function PostListSection({ items }: { items: HomePostItem[] }) {
                   </p>
                   <h3 className="card-title serif">{item.title}</h3>
                   {item.description ? <p className="card-description">{item.description}</p> : null}
-                </a>
+                </Link>
               </li>
             )
           })}
@@ -115,7 +115,7 @@ export function PostListSection({ items }: { items: HomePostItem[] }) {
             const formattedDate = locale === "en" ? item.dateEn : item.dateZh
             return (
               <li key={item.slug} className="post-text-item">
-                <a className="post-text-row" href={withBase(`/posts/${item.slug}/`)}>
+                <Link className="post-text-row" href={`/posts/${item.slug}/`}>
                   <span className="post-text-date">
                     {item.pinned ? "※ " : ""}
                     {formattedDate}
@@ -129,7 +129,7 @@ export function PostListSection({ items }: { items: HomePostItem[] }) {
                   <span className="post-text-arrow" aria-hidden="true">
                     →
                   </span>
-                </a>
+                </Link>
               </li>
             )
           })}

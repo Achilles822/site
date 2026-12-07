@@ -1,15 +1,16 @@
+import Link from "next/link"
 import { HeaderAuth } from "@/components/header-auth"
 import { LocaleToggle } from "@/components/locale-toggle"
 import { SiteNav } from "@/components/site-nav"
 import { ThemeToggle } from "@/components/theme-toggle"
-import { siteName, withBase } from "@/lib/site"
+import { siteName } from "@/lib/site"
 
 export function SiteHeader() {
   return (
     <header className="site-header">
-      <a
+      <Link
         className="site-name serif"
-        href={withBase("/")}
+        href="/"
         style={{ display: "inline-flex", alignItems: "center", gap: "10px" }}
       >
         <svg
@@ -46,7 +47,7 @@ export function SiteHeader() {
           />
         </svg>
         <span>{siteName}</span>
-      </a>
+      </Link>
       <div className="header-actions">
         <SiteNav />
         <HeaderAuth />

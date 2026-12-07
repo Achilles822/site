@@ -1,5 +1,6 @@
 "use client"
 
+import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { useEffect, useState, type MouseEvent } from "react"
 import { useLocale } from "@/components/locale-provider"
@@ -61,34 +62,34 @@ export function SiteNav() {
 
   return (
     <nav className="site-nav" aria-label={t.nav.ariaLabel}>
-      <a
+      <Link
         className={active === "products" ? "nav-link nav-link-active" : "nav-link"}
-        href={withBase("/#products")}
+        href="/#products"
         onClick={(e) => handleSectionClick(e, "products")}
       >
         {t.nav.products}
-      </a>
+      </Link>
       {isBooksEnabled() ? (
-        <a
+        <Link
           className={active === "books" ? "nav-link nav-link-active" : "nav-link"}
-          href={withBase("/books/")}
+          href="/books/"
         >
           {t.nav.books}
-        </a>
+        </Link>
       ) : null}
-      <a
+      <Link
         className={active === "posts" ? "nav-link nav-link-active" : "nav-link"}
-        href={withBase("/#posts")}
+        href="/#posts"
         onClick={(e) => handleSectionClick(e, "posts")}
       >
         {t.nav.posts}
-      </a>
-      <a
+      </Link>
+      <Link
         className={active === "about" ? "nav-link nav-link-active" : "nav-link"}
-        href={withBase("/about/")}
+        href="/about/"
       >
         {t.nav.about}
-      </a>
+      </Link>
     </nav>
   )
 }

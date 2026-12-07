@@ -1,6 +1,6 @@
 "use client"
 
-import { useRouter } from "next/navigation"
+import { usePathname, useRouter } from "next/navigation"
 import {
   createContext,
   useCallback,
@@ -32,6 +32,28 @@ function subscribe(listener: () => void) {
   return () => {
     listeners.delete(listener)
   }
+}
+
+function readStoredLocale(): Locale | null {
+  if (typeof document !== "undefined") {
+    const cookieEntry = document.cookie
+      .split(";")
+      .map((item) => item.trim())
+      .find((item) => item.startsWith(`${localeCookieName}=`))
+    if (cookieEntry) {
+      const value = cookieEntry.slice(localeCookieName.length + 1)
+      if (value === "zh" || value === "en") return value
+    }
+  }
+  if (typeof localStorage !== "undefined") {
+    try {
+      const stored = localStorage.getItem(localeStorageKey)
+      if (stored === "zh" || stored === "en") return stored
+    } catch {
+      // Ignore storage access failures.
+    }
+  }
+  return null
 }
 
 function persistLocale(next: Locale) {
@@ -73,42 +95,28 @@ export function LocaleProvider({
   children: ReactNode
 }) {
   const router = useRouter()
+  const pathname = usePathname()
 
   const setLocale = useCallback(
     (next: Locale) => {
       persistLocale(next)
-      router.refresh()
+      if (pathname?.includes("/books")) {
+        router.refresh()
+      }
     },
-    [router],
+    [pathname, router],
   )
 
   useEffect(() => {
-    // Sync client store with SSR cookie on mount; if no cookie was present, respect prior localStorage.
     if (!hasClientOverride) {
-      let resolved = initialLocale
-      try {
-        const hasCookie = document.cookie
-          .split(";")
-          .some((item) => item.trim().startsWith(`${localeCookieName}=`))
-        if (!hasCookie) {
-          const stored = localStorage.getItem(localeStorageKey)
-          if (stored === "zh" || stored === "en") {
-            resolved = stored
-            if (resolved !== initialLocale) {
-              setLocale(resolved)
-              return
-            }
-          }
-        }
-      } catch {
-        // Ignore storage errors.
-      }
+      const resolved = readStoredLocale() ?? initialLocale
       clientLocale = resolved
+      hasClientOverride = resolved !== initialLocale
       document.documentElement.lang = resolved === "en" ? "en" : "zh-CN"
       document.documentElement.dataset.locale = resolved
       emitChange()
     }
-  }, [initialLocale, setLocale])
+  }, [initialLocale])
 
   return (
     <LocaleContext.Provider value={{ initialLocale, setLocale }}>
