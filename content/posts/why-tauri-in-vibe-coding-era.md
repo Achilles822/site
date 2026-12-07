@@ -107,7 +107,7 @@ sequenceDiagram
   Note over UI,Rust: Tauri 类型化单向调用（契约清晰，AI 极易维护）
   UI->>Perm: invoke("read_note", { path })
   Perm-->>Perm: 校验目录与命令白名单
-  Perm->>Rust: 转发至 #[tauri::command] fn read_note
+  Perm->>Rust: 转发至 read_note()
   Rust-->>UI: 返回 Result<Note, Error>（自动映射 TS 类型）
 ```
 

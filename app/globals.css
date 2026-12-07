@@ -13,6 +13,13 @@
   --backdrop-line-accent: rgba(212, 168, 42, 0.24);
   --cover-empty: #e8e8e8;
   --cover-missing: #222222;
+  --mermaid-bg: #fafaf8;
+  --mermaid-fg: #222222;
+  --mermaid-line: #8c7020;
+  --mermaid-accent: #8c7020;
+  --mermaid-muted: #5c5c5c;
+  --mermaid-surface: #ffffff;
+  --mermaid-border: #c8b57c;
   color-scheme: light;
 }
 
@@ -31,6 +38,13 @@
   --backdrop-line-accent: rgba(218, 178, 68, 0.22);
   --cover-empty: #2a2a2a;
   --cover-missing: #f2f0ea;
+  --mermaid-bg: #181818;
+  --mermaid-fg: #f2f0ea;
+  --mermaid-line: #b89b4a;
+  --mermaid-accent: #dab244;
+  --mermaid-muted: #a6a39b;
+  --mermaid-surface: #22211e;
+  --mermaid-border: #574c2c;
   color-scheme: dark;
 }
 
