@@ -323,8 +323,8 @@ a { color: inherit; }
 }
 
 .article-page--with-toc {
-  grid-template-columns: minmax(0, 1fr) 260px;
-  gap: 72px;
+  grid-template-columns: minmax(0, 1fr) 248px;
+  gap: 48px;
   align-items: start;
 }
 
@@ -358,10 +358,6 @@ a { color: inherit; }
 .article-body {
   width: 100%;
   margin-top: 32px;
-}
-
-.article-body > :is(p, ul, ol, blockquote) {
-  max-width: 48em;
 }
 
 .article-body p {
@@ -1910,6 +1906,10 @@ a { color: inherit; }
 .mermaid-canvas svg .cluster-label {
   font-weight: 500;
   letter-spacing: 0.02em;
+}
+
+.mermaid-canvas svg .cluster-label foreignObject {
+  overflow: visible;
 }
 
 .mermaid-canvas svg .edgeLabel {

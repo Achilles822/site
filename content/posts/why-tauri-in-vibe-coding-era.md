@@ -29,7 +29,7 @@ Electron 曾经用一己之力统一了桌面端开发，Slack、VS Code、Disco
 
 ```mermaid
 flowchart TB
-  subgraph E["Electron 架构 · 自带完整运行时"]
+  subgraph E["Electron 架构"]
     direction TB
     E1("前端渲染进程<br/>内置独立 Chromium")
     E2("主进程<br/>Node.js 运行时")
@@ -40,7 +40,7 @@ flowchart TB
     E3 -.-> E4
   end
 
-  subgraph T["Tauri 2.0 架构 · 系统 WebView + Rust 底座"]
+  subgraph T["Tauri 2.0 架构"]
     direction TB
     T1("前端 WebView<br/>复用 WKWebView / WebView2")
     T2("Rust 核心进程<br/>编译为原生二进制")
