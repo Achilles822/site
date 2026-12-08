@@ -1,4 +1,4 @@
-export type ProductPreviewKind = "vibepick" | "podspal"
+export type ProductPreviewKind = "vibepick" | "podspal" | "resetdial"
 
 export interface ProductItem {
   id: string
@@ -58,5 +58,24 @@ export const products: ProductItem[] = [
     cover: "/covers/podspal-cover.webp",
     coverAlt: "PodsPal Windows 液态玻璃蓝牙耳机电量弹窗与设备管理演示封面",
     coverAltEn: "PodsPal Windows liquid-glass Bluetooth earbuds battery popup and device manager cover",
+  },
+  {
+    id: "resetdial",
+    name: "ResetDial",
+    description:
+      "面向 macOS 与 Windows 的开源液态玻璃 AI 额度表盘。常驻菜单栏与系统托盘，实时追踪 Antigravity、Cursor（个人/企业席位）、OpenAI Codex 与 Claude Code 的 5h 窗口、7 天周池与官方突发全员重置，凭据绝不出本机。",
+    descriptionEn:
+      "An open-source Liquid Glass AI quota & reset dial for macOS & Windows. Lives in your menu bar or system tray to track 5h windows, 7d weekly caps, Cursor Pro/Enterprise seats, and official global resets for Antigravity, Cursor, Codex, and Claude—with zero credential upload.",
+    ctaLabel: "访问 ResetDial 官网",
+    ctaLabelEn: "Visit ResetDial Website",
+    href: "https://resetdial.emptyset.site/",
+    installLabel: "下载 macOS / Windows 版",
+    installLabelEn: "Download for macOS / Windows",
+    installHref: "https://github.com/Achilles822/resetdial/releases/latest",
+    preview: "resetdial",
+    icon: "/icons/resetdial.png",
+    cover: "/covers/resetdial-cover.png",
+    coverAlt: "ResetDial 跨平台液态玻璃 AI 额度表盘、重置月历与账单监控演示封面",
+    coverAltEn: "ResetDial cross-platform Liquid Glass AI quota dial, reset calendar, and billing monitor cover",
   },
 ]

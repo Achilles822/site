@@ -10,20 +10,24 @@ afterEach(() => {
 })
 
 describe("ProductShowcase", () => {
-  it("渲染 VibePick 与 PodsPal 产品卡片、封面图及外链跳转", () => {
+  it("渲染 VibePick、PodsPal 与 ResetDial 产品卡片、封面图及外链跳转", () => {
     const { container } = render(<ProductShowcase products={products} />)
 
     const cards = container.querySelectorAll(".product-card")
-    expect(cards.length).toBe(2)
+    expect(cards.length).toBe(3)
     expect(products[0].id).toBe("vibepick")
     expect(products[0].href).toBe("https://vibepick.site")
     expect(products[1].id).toBe("podspal")
     expect(products[1].href).toBe("https://podspal.emptyset.site/")
+    expect(products[2].id).toBe("resetdial")
+    expect(products[2].href).toBe("https://resetdial.emptyset.site/")
 
     expect(screen.getByRole("heading", { name: "VibePick" })).toBeTruthy()
     expect(screen.getByRole("heading", { name: "PodsPal" })).toBeTruthy()
+    expect(screen.getByRole("heading", { name: "ResetDial" })).toBeTruthy()
     expect(screen.getByText(products[0].description)).toBeTruthy()
     expect(screen.getByText(products[1].description)).toBeTruthy()
+    expect(screen.getByText(products[2].description)).toBeTruthy()
 
     const ctaLink = screen.getByRole("link", { name: new RegExp(products[0].ctaLabel) })
     expect(ctaLink.getAttribute("href")).toBe("https://vibepick.site")
@@ -32,6 +36,10 @@ describe("ProductShowcase", () => {
     const podsCtaLink = screen.getByRole("link", { name: new RegExp(products[1].ctaLabel) })
     expect(podsCtaLink.getAttribute("href")).toBe("https://podspal.emptyset.site/")
     expect(podsCtaLink.getAttribute("target")).toBe("_blank")
+
+    const resetDialCtaLink = screen.getByRole("link", { name: new RegExp(products[2].ctaLabel) })
+    expect(resetDialCtaLink.getAttribute("href")).toBe("https://resetdial.emptyset.site/")
+    expect(resetDialCtaLink.getAttribute("target")).toBe("_blank")
 
     const installLink = screen.getByRole("link", {
       name: new RegExp(products[0].installLabel!),
@@ -49,14 +57,26 @@ describe("ProductShowcase", () => {
     )
     expect(podsDownloadLink.getAttribute("target")).toBe("_blank")
 
+    const resetDialDownloadLink = screen.getByRole("link", {
+      name: new RegExp(products[2].installLabel!),
+    })
+    expect(resetDialDownloadLink.getAttribute("href")).toBe(
+      "https://github.com/Achilles822/resetdial/releases/latest",
+    )
+    expect(resetDialDownloadLink.getAttribute("target")).toBe("_blank")
+
     const coverImg = screen.getByAltText(products[0].coverAlt)
     expect(coverImg.getAttribute("src")).toBe("/covers/vibepick-cover.webp")
 
     const podsCoverImg = screen.getByAltText(products[1].coverAlt)
     expect(podsCoverImg.getAttribute("src")).toBe("/covers/podspal-cover.webp")
 
+    const resetDialCoverImg = screen.getByAltText(products[2].coverAlt)
+    expect(resetDialCoverImg.getAttribute("src")).toBe("/covers/resetdial-cover.png")
+
     expect(cards[0].classList.contains("product-card-reverse")).toBe(false)
     expect(cards[1].classList.contains("product-card-reverse")).toBe(true)
+    expect(cards[2].classList.contains("product-card-reverse")).toBe(false)
     expect(container.querySelector(".product-index")).toBeNull()
   })
 
