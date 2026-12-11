@@ -64,6 +64,13 @@ export function MarkdownBody({ source }: { source: string }) {
             </code>
           )
         },
+        table({ children, ...props }) {
+          return (
+            <div className="article-table-wrap">
+              <table {...props}>{children}</table>
+            </div>
+          )
+        },
       }}
     >
       {source}

@@ -424,8 +424,45 @@ a { color: inherit; }
 }
 
 .article-body img {
+  display: block;
   max-width: 100%;
   height: auto;
+  margin: 1.6em 0;
+  border: 1px solid var(--card-border);
+}
+
+.article-table-wrap {
+  width: 100%;
+  margin: 1.6em 0;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.article-body table {
+  width: 100%;
+  min-width: 640px;
+  border-collapse: collapse;
+  font-size: 14.5px;
+  line-height: 1.55;
+}
+
+.article-body th,
+.article-body td {
+  padding: 10px 12px;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--card-border);
+}
+
+.article-body th {
+  font-weight: 500;
+  color: var(--ink);
+  background: var(--surface-subtle);
+  white-space: nowrap;
+}
+
+.article-body td {
+  color: var(--ink);
 }
 
 .article-toc {
