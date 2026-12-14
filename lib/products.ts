@@ -1,4 +1,4 @@
-export type ProductPreviewKind = "vibepick" | "podspal" | "resetdial"
+export type ProductPreviewKind = "vibepick" | "podspal" | "resetdial" | "morpho"
 
 export interface ProductItem {
   id: string
@@ -77,5 +77,24 @@ export const products: ProductItem[] = [
     cover: "/covers/resetdial-cover.png",
     coverAlt: "ResetDial 跨平台液态玻璃 AI 额度表盘、重置月历与账单监控演示封面",
     coverAltEn: "ResetDial cross-platform Liquid Glass AI quota dial, reset calendar, and billing monitor cover",
+  },
+  {
+    id: "morpho",
+    name: "Morpho",
+    description:
+      "蝶映 · Draw your life. 画廊级油画棒零基础教程库与 AI 照片转教程工坊。精选多幅治愈油画棒典藏教程，支持交互九宫格起型线稿与三品牌色号映射；上传生活照片即可生成专属油画棒参考图、线稿与四步跟画指南。",
+    descriptionEn:
+      "Morpho · Draw your life. A gallery-grade curated oil pastel tutorial library and AI photo-to-tutorial studio. Explore step-by-step interactive lineart grids and real pastel pigment matching, or upload your own photo to generate a custom 4-step painting guide.",
+    ctaLabel: "访问 Morpho 官网",
+    ctaLabelEn: "Visit Morpho Website",
+    href: "https://morpho.emptyset.site/zh",
+    installLabel: "进入 AI 创作工坊",
+    installLabelEn: "Open AI Studio",
+    installHref: "https://morpho.emptyset.site/zh/studio",
+    preview: "morpho",
+    icon: "/icons/morpho.svg",
+    cover: "/covers/morpho-cover.jpg",
+    coverAlt: "Morpho 蝶映油画棒精选画作卡片与粉彩创作素材封面",
+    coverAltEn: "Morpho curated oil pastel artwork postcards and pastel sticks cover",
   },
 ]

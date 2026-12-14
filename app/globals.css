@@ -852,6 +852,14 @@ a { color: inherit; }
   object-fit: cover;
 }
 
+#product-morpho .product-cover-link {
+  background: #efeae3;
+}
+
+#product-morpho .product-cover-img {
+  aspect-ratio: 16 / 9;
+}
+
 .product-badge-icon {
   display: block;
   width: 36px;
