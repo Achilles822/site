@@ -1,4 +1,5 @@
 import type { Metadata } from "next"
+import { Analytics } from "@vercel/analytics/next"
 import { Source_Sans_3, Source_Serif_4 } from "next/font/google"
 import Script from "next/script"
 import { LocaleProvider } from "@/components/locale-provider"
@@ -101,6 +102,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           {children}
           <SiteFooter />
         </LocaleProvider>
+        <Analytics />
       </body>
     </html>
   )
